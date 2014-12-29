@@ -189,47 +189,52 @@ Out of the 2 ways detailed in this article, deploying Madloba on Heroku is the m
 	git clone git@github.com:etiennebaque/madloba.git
 	```
 
-5. Once cloned, cd into the 'madloba' folder, and run the following command.
+5. Once cloned, cd into your local 'madloba' project:
 	```
-	bundle install
+	cd madloba
 	```
 
 ### Deploy application to Heroku
 
 Let's deploy the app onto your Heroku instance!
 
-1. From the root of your project, run the following command, to create a new app (container) on Heroku:
+1. From the root of your project, login to your Heroku account you created earlier. If it is the first time you login, you might be asked to generate SSH keys, and to have them uploaded onto your Heroku account. Just follow the different steps:
+	```
+	heroku login
+	```
+
+2. Once the authentication is successful, run the following command, to create a new app (container) on Heroku. By doing so, the root url of your app will be created:
 	```
 	heroku create
 	```
 
-2. Push Madloba to Heroku, with the following command:
+3. Push Madloba to Heroku, with the following command:
 	```
 	git push heroku master
 	```
 
-3. From the root of your web application, open /lib/scripts/heroku/heroku_set_environment_variables.sh, and update the following information:
-- update the 'root_app' variable, replacing *path_to_my_app* by your deployment folder path.
-- update the SMTP-related variables, with the values of your choice, based on the SMTP settings given by your web hosting provider. (You can also use [GMail's SMTP settings](http://email.about.com/od/accessinggmail/f/Gmail_SMTP_Settings.htm))
+4. From the root of your web application, open /lib/scripts/heroku/heroku_set_environment_variables.sh, and update the following information:
+- update the 'root_app' variable, replacing *path_to_my_app* by your local app root path.
+- update the SMTP-related variables, with the values of your choice, based on the SMTP settings given by a web hosting provider. (You can also use [GMail's SMTP settings](http://email.about.com/od/accessinggmail/f/Gmail_SMTP_Settings.htm))
 - update the 'notification_send' variable. The value must be the e-mail address used as the sender when sending messages to users.
 - update the 'error_sender' and 'error_recipient' variables. Respectively, the values should be the e-mail addresses of the notifier and the recipient, should a technical problem occur on Madloba.
 
-4. After updating heroku_set_environment_variables.sh, run this script to set some environment variables on Heroku:
+5. After updating heroku_set_environment_variables.sh, run this script to set some environment variables on Heroku:
 	```
 	sh ./heroku_set_environment_variables.sh
 	```
 
-5. Migrate your database to Heroku:
+6. Migrate your database to Heroku:
 	```
 	heroku run rake db:migrate
 	```
 
-6. Deploy your secret file onto Heroku
+7. Deploy your secret file onto Heroku
 	```
 	rake heroku:secrets RAILS_ENV=production
 	```
 
-7. Scale your web app (default number of dynos: 1)
+8. Scale your web app (default number of dynos: 1)
 	```
 	heroku ps:scale web=1
 	```
