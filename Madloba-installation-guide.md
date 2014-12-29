@@ -213,15 +213,15 @@ Let's deploy the app onto your Heroku instance!
 	git push heroku master
 	```
 
-4. From the root of your web application, open /lib/scripts/heroku/heroku_set_environment_variables.sh, and update the following information:
+4. From the root of your web application, open ./lib/scripts/heroku/set_environment_variables.sh, and update the following information:
     - update the 'root_app' variable, replacing *path_to_my_app* by your local app root path.
     - update the SMTP-related variables, with the values of your choice, based on the SMTP settings given by a web hosting provider. (You can also use [GMail's SMTP settings](http://email.about.com/od/accessinggmail/f/Gmail_SMTP_Settings.htm))
     - update the 'notification_send' variable. The value must be the e-mail address used as the sender when sending messages to users.
     - update the 'error_sender' and 'error_recipient' variables. Respectively, the values should be the e-mail addresses of the notifier and the recipient, should a technical problem occur on Madloba.
 
-5. After updating heroku_set_environment_variables.sh, run this script to set some environment variables on Heroku:
+5. After updating set_environment_variables.sh, run this script to set some environment variables on Heroku:
 	```
-	sh ./heroku_set_environment_variables.sh
+	sh ./lib/scripts/heroku/set_environment_variables.sh
 	```
 
 6. Migrate your database to Heroku:
