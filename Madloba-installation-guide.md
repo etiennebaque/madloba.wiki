@@ -226,7 +226,7 @@ Let's deploy the app onto your Heroku instance!
 
 6. Migrate your database to Heroku:
 	```
-	heroku run rake db:migrate
+	heroku run rake db:setup
 	```
 
 7. Deploy your secret file onto Heroku
