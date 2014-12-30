@@ -224,17 +224,13 @@ Let's deploy the app onto your Heroku instance!
 	sh ./lib/scripts/heroku/set_environment_variables.sh
 	```
 
-6. Migrate your database to Heroku:
+6. Migrate and initialize your database to Heroku, by running the following commands:
 	```
-	heroku run rake db:setup
-	```
-
-7. Deploy your secret file onto Heroku
-	```
-	rake heroku:secrets RAILS_ENV=production
+	heroku run rake db:migrate
+	heroku run rake db:seed
 	```
 
-8. Scale your web app (default number of dynos: 1)
+7. Scale your web app (default number of dynos: 1)
 	```
 	heroku ps:scale web=1
 	```
@@ -244,8 +240,8 @@ Let's deploy the app onto your Heroku instance!
 Congratulations! Your Madloba website is now fully deployed on Heroku.
 
 If you're not sure what the main url of your website is, type the following command from your Madloba root folder. It will open automatically your website on your default browser:
-	```
-	heroku open
-	```
+```
+heroku open
+```
 
 Enjoy!
