@@ -214,7 +214,7 @@ Let's deploy the app onto your Heroku instance!
 	```
 
 4. From the root of your web application, open ./lib/scripts/heroku/set_environment_variables.sh, and update the following information:
-    - update the 'root_app' variable, replacing *path_to_my_app* by your local app root path.
+    - update the 'root_app' variable, replacing *path_to_my_app* by your absolute root path of your local app.
     - update the SMTP-related variables, with the values of your choice, based on the SMTP settings given by a web hosting provider. (You can also use [GMail's SMTP settings](http://email.about.com/od/accessinggmail/f/Gmail_SMTP_Settings.htm))
     - update the 'notification_send' variable. The value must be the e-mail address used as the sender when sending messages to users.
     - update the 'error_sender' and 'error_recipient' variables. Respectively, the values should be the e-mail addresses of the notifier and the recipient, should a technical problem occur on Madloba.
