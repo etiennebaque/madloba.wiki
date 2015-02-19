@@ -7,3 +7,4 @@ Welcome to the Madloba wiki!
 	* Other installation guides you may need
 		 * [Install Ruby on your local machine](https://github.com/etiennebaque/madloba/wiki/Install-Ruby-on-your-local-machine)
 		 * [Install Git on your local machine](https://github.com/etiennebaque/madloba/wiki/Install-Git-on-your-local-machine)
+		 * [Setup SMTP on your Madloba website](https://github.com/etiennebaque/madloba/wiki/Setup-SMTP-on-your-Madloba-website)
