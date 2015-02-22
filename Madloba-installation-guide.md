@@ -33,14 +33,14 @@ This section goes over some scripts to execute, to help you to get what's needed
 
 Feel free to have a look in details at the scripts, and execute whatever is needed from them, if your server already meets some requirements. Here's the order of the scripts you need to run:
 
-1. Install rbenv
+1. Update your packages and install rbenv
     ```
-    sh ./install_rbenv.sh 
+    sh ./update_packages_and_install_rbenv.sh 
     ```
 
 2. Reload your shell
     ```
-    source ~/.bashrc
+    exec $SHELL
     ```
 
 3. Install Ruby
@@ -59,19 +59,13 @@ Feel free to have a look in details at the scripts, and execute whatever is need
     ```
 
 6. Create a Postgresql user (role)
-    On Ubuntu (Make sure to say 'y' at 'Shall the new role be allowed to create databases?'): 
-    ```
-    sudo su - postgres
-    createuser --pwprompt 
-    exit
-    ```
-
-    On Debian: 
     ```
     sudo su - postgres	  
     createuser --pwprompt --createdb <username>
     exit
     ```
+where '<username>' is the new Postgres user (role).
+After creation of this new user you might need to [update the pg_hba.conf file](http://www.postgresql.org/docs/9.3/static/auth-pg-hba-conf.html) (to manage authentication).
 
 7. In 'init_madloba.sh', modify the 'path_to_app' variable: write the full path of where your Madloba app will be deployed. After saving the changes, run this script:
     ```
@@ -103,10 +97,14 @@ Update the following values, with your database credentials, in the 'production'
 				root   html;
 			}
 		}
-
 where:
-- *mydomain.com* is whatever domain name you may have on this server.
-- *path_to_my_app* is the path to the deployment folder.
+  - *mydomain.com* is whatever domain name you may have on this server.
+  - *path_to_my_app* is the path to the deployment folder.
+
+10. After saving these changes, restart NGinx:
+    ```
+    sudo service nginx restart
+    ```
 
 ### Deployment
 
@@ -146,13 +144,18 @@ A few config step to perform, and you're all set!
     - update the 'notification_send' variable. The value must be the e-mail address used as the sender when sending messages to users.
     - update the 'error_sender' and 'error_recipient' variables. Respectively, the values should be the e-mail addresses of the notifier and the recipient, should a technical problem occur on Madloba.
 
-2. Let's migrate your DB:
+2. After updating this script with SMTP information, run it:
+    ```
+    sh ./set_env_variables.sh
+    ```
+
+3. Let's migrate your DB:
 cd onto the root of your deployed web app (<path_to_your_app>/current), and run the following:
     ```
     RAILS_ENV=production bundle exec rake db:setup
     ```
     
-3. From your app root, restart your app:
+4. From your app root, restart your app:
     ```
     touch ./tmp/restart.txt
     ```
