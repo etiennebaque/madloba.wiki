@@ -10,4 +10,4 @@ Welcome to the Madloba wiki!
 		 * [Setup SMTP on your Madloba website](https://github.com/etiennebaque/madloba/wiki/Setup-SMTP-on-your-Madloba-website)
 
 
-  * [Madloba Demo instructions](https://github.com/etiennebaque/madloba/wiki/Madloba-demo-instructions)
+ * [Madloba Demo instructions](https://github.com/etiennebaque/madloba/wiki/Madloba-demo-instructions)
