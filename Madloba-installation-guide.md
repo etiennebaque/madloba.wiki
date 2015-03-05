@@ -140,7 +140,7 @@ A few config step to perform, and you're all set!
 
 1. Let's set up SMTP parameters, so that your app can send e-mails to users. From your server, open your 'set_env_variables.sh' script, and modify the following information:
     - update the 'root_app' variable, replacing *path_to_my_app* by your deployment folder path.
-    - update the SMTP-related variables, with the values of your choice, based on the SMTP settings given by your web hosting provider. (You can also use [Gmail's SMTP settings](http://email.about.com/od/accessinggmail/f/Gmail_SMTP_Settings.htm))
+    - update the SMTP-related variables, with the values of your choice, based on the SMTP settings given by your web hosting provider (Check ['Setup SMTP on your Madloba website'](https://github.com/etiennebaque/madloba/wiki/Setup-SMTP-on-your-Madloba-website) wiki page for more details).
     - update the 'notification_send' variable. The value must be the e-mail address used as the sender when sending messages to users.
     - update the 'error_sender' and 'error_recipient' variables. Respectively, the values should be the e-mail addresses of the notifier and the recipient, should a technical problem occur on Madloba.
 
@@ -222,7 +222,7 @@ Let's deploy the app onto your Heroku instance!
         ```
         heroku domains
         ```
-    - update the other SMTP-related variables, with the values of your choice, based on the SMTP settings given by a web hosting provider. (You can also use a dedicated Gmail address - more info here about [Gmail's SMTP settings](http://email.about.com/od/accessinggmail/f/Gmail_SMTP_Settings.htm))
+    - update the other SMTP-related variables, with the values of your choice, based on the SMTP settings given by a web hosting provider (Check ['Setup SMTP on your Madloba website'](https://github.com/etiennebaque/madloba/wiki/Setup-SMTP-on-your-Madloba-website) wiki page for more details).
     - update the 'notification_send' variable. The value must be the e-mail address used as the sender when sending messages to users.
     - update the 'error_sender' and 'error_recipient' variables. Respectively, the values should be the e-mail addresses of the notifier and the recipient, should a technical problem occur on Madloba.
 
