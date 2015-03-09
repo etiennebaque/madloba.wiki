@@ -20,12 +20,14 @@ This wiki article presents 2 different ways to get your Madloba instance up and 
 	git clone git@github.com:etiennebaque/madloba.git
 	```
 
-4. Once cloned, copy your installer scripts, from /lib/scripts/debian, onto your server, where Madloba will be deployed.
-
+4. Once cloned, copy your installer scripts, from /lib/scripts/debian onto your server where Madloba will be deployed, in a folder called 'madloba_scripts' for example.
+	```
+	cd madloba && scp -r ./lib/scripts/debian server_username@server_hostname:~/madloba_scripts
+	```
 
 ### Installers
 
-This section goes over some scripts to execute, to help you to get what's needed to run Madloba. This includes:
+This section goes over some scripts to execute on your server, to help you to get what's needed to run Madloba. This includes:
 - rbenv
 - Ruby 2.1.2
 - Postgresql 9.3
@@ -75,9 +77,9 @@ After creation of this new user you might need to [update the pg_hba.conf file](
 8. Once you ran this last script, go to into your newly created folder ('path_to_app'), then open /shared/config/database.yml.
 Update the following values, with your database credentials, in the 'production' node:
     ```
+    database: <name of your future database - you don't have to create it manually>
     username: <your Postgres username you created a few step above>
     password: <the password assigned to that Postgres user>
-    database: <the name of your future database - you don't have to manually create it>
     ```
 
 9. Update the NGinx config file. Open up /etc/nginx/sites-enabled/default, and modify the 'server' block of settings, in order to have the following:
@@ -112,15 +114,14 @@ It's now time to get your deployment ready, from your local machine.
 
 Before modifying some config files in your application, make sure you can [connect to your server via SSH keys](http://www.thegeekstuff.com/2008/11/3-steps-to-perform-ssh-login-without-password-using-ssh-keygen-ssh-copy-id/).
 
-1. In your Madloba app, open config/deploy.rb and modify the following lines:
+1. In your Madloba app, in your config folder, make a copy of deploy.rb.sample and name it deploy.rb. Once this is done open deploy.rb and modify the following lines:
 	```
 	set :application, 'my_app'
-	set :repo_url, 'git@github.com:etiennebaque/madloba.git'
 	set :deploy_to, 'path_to_my_app'
 	```
 	Replace *my_app* by the name of the folder you created on your server (see previous step), and *path_to_my_app* by the absolute path of this newly created folder.
 
-2. In config/deploy/production.rb, modify the following lines:
+2. In config/deploy folder, make a copy of production.rb.sample and name it production.rb. Once this is done, modify the following lines of production.rb:
 	```
 	server 'server_ip', user: 'username', roles: %w{web app}
 	set :shared_path, 'path_to_my_app/shared'
