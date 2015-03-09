@@ -146,7 +146,7 @@ A few config step to perform, and you're all set!
 
 2. After updating this script with SMTP information, run it:
     ```
-    sh ./set_env_variables.sh
+    sh ./set_environment_variables.sh
     ```
 
 3. Let's migrate your DB:
