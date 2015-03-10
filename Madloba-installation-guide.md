@@ -114,14 +114,14 @@ It's now time to get your deployment ready, from your local machine.
 
 Before modifying some config files in your application, make sure you can [connect to your server via SSH keys](http://www.thegeekstuff.com/2008/11/3-steps-to-perform-ssh-login-without-password-using-ssh-keygen-ssh-copy-id/).
 
-1. In your Madloba app, in your config folder, make a copy of deploy.rb.sample and name it deploy.rb. Once this is done open deploy.rb and modify the following lines:
+1. In your Madloba app, in your config folder, make a copy of deploy.rb.sample in this same folder and name it deploy.rb. Once this is done, open deploy.rb and modify the following lines:
 	```
 	set :application, 'my_app'
 	set :deploy_to, 'path_to_my_app'
 	```
 	Replace *my_app* by the name of the folder you created on your server (see previous step), and *path_to_my_app* by the absolute path of this newly created folder.
 
-2. In config/deploy folder, make a copy of production.rb.sample and name it production.rb. Once this is done, modify the following lines of production.rb:
+2. In config/deploy folder, make a copy of production.rb.sample in the same folder and name it production.rb. Once this is done, modify the following lines of production.rb:
 	```
 	server 'server_ip', user: 'username', roles: %w{web app}
 	set :shared_path, 'path_to_my_app/shared'
@@ -133,16 +133,16 @@ Replace *server_ip*, *username* and *path_to_my_app* by the appropriate informat
 	bundle exec cap production deploy
 	```
 
-If everything goes well, your app will be deployed in your deployment folder.
+If everything goes well, your app will be deployed in your 'releases' folder on your server, and a 'current' soft link will be automatically created to it.
 
 ### Last steps
 
 A few config step to perform, and you're all set!
 
-1. Let's set up SMTP parameters, so that your app can send e-mails to users. From your server, open your 'set_env_variables.sh' script, and modify the following information:
-    - update the 'root_app' variable, replacing *path_to_my_app* by your deployment folder path.
-    - update the SMTP-related variables, with the values of your choice, based on the SMTP settings given by your web hosting provider (Check ['Setup SMTP on your Madloba website'](https://github.com/etiennebaque/madloba/wiki/Setup-SMTP-on-your-Madloba-website) wiki page for more details).
-    - update the 'notification_send' variable. The value must be the e-mail address used as the sender when sending messages to users.
+1. Let's set up SMTP parameters, so that your app can send e-mails to users. From your server, in the folder where you uploaded your scripts, open your 'set_environment_variables.sh' script, and modify the following information:
+    - update the 'root_app' variable, replacing *path_to_my_app* by your Madloba folder path.
+    - update the SMTP-related variables, with the values of your choice, based on the SMTP settings given by your web hosting provider, or third-party service (Check out ['Setup SMTP on your Madloba website'](https://github.com/etiennebaque/madloba/wiki/Setup-SMTP-on-your-Madloba-website) wiki page for more details).
+    - update the 'notification_sender' variable. The value must be the e-mail address used as when sending messages to users.
     - update the 'error_sender' and 'error_recipient' variables. Respectively, the values should be the e-mail addresses of the notifier and the recipient, should a technical problem occur on Madloba.
 
 2. After updating this script with SMTP information, run it:
@@ -223,8 +223,8 @@ Let's deploy the app onto your Heroku instance!
         ```
         heroku domains
         ```
-    - update the other SMTP-related variables, with the values of your choice, based on the SMTP settings given by a web hosting provider (Check ['Setup SMTP on your Madloba website'](https://github.com/etiennebaque/madloba/wiki/Setup-SMTP-on-your-Madloba-website) wiki page for more details).
-    - update the 'notification_send' variable. The value must be the e-mail address used as the sender when sending messages to users.
+    - update the other SMTP-related variables, with the values of your choice, based on the SMTP settings given by a web hosting provider or by a third-party service (Check out ['Setup SMTP on your Madloba website'](https://github.com/etiennebaque/madloba/wiki/Setup-SMTP-on-your-Madloba-website) wiki page for more details).
+    - update the 'notification_sender' variable. The value must be the e-mail address used as the sender when sending messages to users.
     - update the 'error_sender' and 'error_recipient' variables. Respectively, the values should be the e-mail addresses of the notifier and the recipient, should a technical problem occur on Madloba.
 
 5. After updating set_environment_variables.sh, run this script to set some environment variables on Heroku:
