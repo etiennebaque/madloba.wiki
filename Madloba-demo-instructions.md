@@ -4,7 +4,6 @@ Here you go, feel free to use this Madloba “sandbox”: http://demo.madloba.or
 
 Here’s what you need to know about this demo:
 - In order to have previous users’ tests deleted and get the Madloba demo in a clean state for new users, this demo database will be automatically reset twice a day: at midnight and noon EST.
-- By default, this demo targets the city of Ottawa, Canada. It won’t be possible to change it in this demo (however, you’ll have a chance to see how to change it, in the admin panel)
 - Here are the users you can login with:
   - John Doe (regular user)
     - username: johndoe
