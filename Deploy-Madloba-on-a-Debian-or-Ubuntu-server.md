@@ -86,6 +86,9 @@ Update the following values, with your database credentials, in the 'production'
 			passenger_enabled on;
 			rails_env    production;
 			root         path_to_my_app/current/public;
+			
+			# Allowing file upload up to 5MB
+			client_max_body_size 5M;
 
 			# redirect server error pages to the static page /50x.html
 			error_page   500 502 503 504  /50x.html;
