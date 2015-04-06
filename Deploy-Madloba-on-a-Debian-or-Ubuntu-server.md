@@ -154,7 +154,7 @@ A few config step to perform, and you're all set!
 	```
 
 2. We now need to migrate your database:
-cd onto the root of your deployed web app (<path_to_your_app>/current), and run the following:
+cd onto the root of your deployed web app (into the current folder), and run the following:
     ```
     RAILS_ENV=production bundle exec rake db:setup
     ```
