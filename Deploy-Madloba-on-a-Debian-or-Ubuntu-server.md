@@ -105,6 +105,18 @@ where:
     sudo service nginx restart
     ```
 
+11. Finally, let's set up some environment variables. From your server, in the folder where you uploaded your scripts, open your 'set_environment_variables.sh' script, and modify the following information:
+    - update the 'root_app' variable, replacing *path_to_my_app* by your Madloba folder path.
+    - update the SMTP-related variables, with the values of your choice, based on the SMTP settings given by your web hosting provider, or third-party service (Check out ['Setup SMTP on your Madloba website'](https://github.com/etiennebaque/madloba/wiki/Setup-SMTP-on-your-Madloba-website) wiki page for more details).
+    - update your Amazon S3 settings: indicate your access key, your secret key, the region you've chosen during Amazon S3 registration, and your S3 bucket name.
+    - update the 'notification_sender' variable. The value must be the e-mail address used as when sending messages to users.
+    - update the 'error_sender' and 'error_recipient' variables. Respectively, the values should be the e-mail addresses of the notifier and the recipient, should a technical problem occur on Madloba.
+
+12. After updating this script with SMTP information, run it:
+    ```
+    sh ./set_environment_variables.sh
+    ```
+
 ### Deployment
 
 It's now time to get your deployment ready, from your local machine.
@@ -136,25 +148,18 @@ If everything goes well, your app will be deployed in your 'releases' folder on 
 
 A few config step to perform, and you're all set!
 
-1. Let's set up SMTP parameters, so that your app can send e-mails to users. From your server, in the folder where you uploaded your scripts, open your 'set_environment_variables.sh' script, and modify the following information:
-    - update the 'root_app' variable, replacing *path_to_my_app* by your Madloba folder path.
-    - update the SMTP-related variables, with the values of your choice, based on the SMTP settings given by your web hosting provider, or third-party service (Check out ['Setup SMTP on your Madloba website'](https://github.com/etiennebaque/madloba/wiki/Setup-SMTP-on-your-Madloba-website) wiki page for more details).
-    - update your Amazon S3 settings: indicate your access key, your secret key, the region you've chosen during Amazon S3 registration, and your S3 bucket name.
-    - update the 'notification_sender' variable. The value must be the e-mail address used as when sending messages to users.
-    - update the 'error_sender' and 'error_recipient' variables. Respectively, the values should be the e-mail addresses of the notifier and the recipient, should a technical problem occur on Madloba.
+1. Let's create a secret key for your application. In your scripts folder, replace <path_to_my_app> by your Madloba application path in 'create_secret_key.sh'. Save this change, then run the script.
+	```
+	sh ./create_secret_key.sh
+	```
 
-2. After updating this script with SMTP information, run it:
-    ```
-    sh ./set_environment_variables.sh
-    ```
-
-3. Let's migrate your DB:
+2. We now need to migrate your database:
 cd onto the root of your deployed web app (<path_to_your_app>/current), and run the following:
     ```
     RAILS_ENV=production bundle exec rake db:setup
     ```
     
-4. From your app root, restart your app:
+3. From your app root, restart your app:
     ```
     touch ./tmp/restart.txt
     ```
