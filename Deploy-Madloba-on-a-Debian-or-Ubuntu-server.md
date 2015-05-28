@@ -76,7 +76,12 @@ Update the following values, with your database credentials, in the 'production'
     password: <the password assigned to that Postgres user>
     ```
 
-9. Update the NGinx config file. Open up /etc/nginx/sites-enabled/default, and modify the 'server' block of settings, in order to have the following:
+9. Time to create an NGinx server block file for your domain. Create a copy of NGinx default server file (replace mydomain.com by whatever domain you plan to use):
+    ```
+    sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/mydomain.com
+    ```
+
+10. Open up the newly created file, and modify the 'server' block of settings, in order to have the following:
 
 		server {
 			listen 80 default_server;
@@ -97,22 +102,37 @@ Update the following values, with your database credentials, in the 'production'
 			}
 		}
 where:
-  - *mydomain.com* is whatever domain name you may have on this server.
+  - *mydomain.com* is whatever domain name you plan to use on this server.
   - *path_to_my_app* is the path to the deployment folder.
 
-10. After saving these changes, restart NGinx:
+11. After saving these changes, enable your server block by creating a symbolic link to 'sites-enabled' server:
+    ```
+    sudo ln -s /etc/nginx/sites-available/mydomain.com /etc/nginx/sites-enabled/
+    ```
+
+12. If you have not done so in the past, disable the default server block file used as a template (default file):
+    ```
+    sudo rm /etc/nginx/sites-enabled/default
+    ```
+
+13. Open '/etc/nginx/nginx.conf' and make sure the following line is uncommented:
+    ```
+    server_names_hash_bucket_size 64;
+    ```
+
+14. After saving these changes, restart NGinx:
     ```
     sudo service nginx restart
     ```
 
-11. Finally, let's set up some environment variables. From your server, in the folder where you uploaded your scripts, open your 'set_environment_variables.sh' script, and modify the following information:
+15. Finally, let's set up some environment variables. From your server, in the folder where you uploaded your scripts, open your 'set_environment_variables.sh' script, and modify the following information:
     - update the 'root_app' variable, replacing *path_to_my_app* by your Madloba folder path.
     - update the SMTP-related variables, with the values of your choice, based on the SMTP settings given by your web hosting provider, or third-party service (Check out ['Setup SMTP on your Madloba website'](https://github.com/etiennebaque/madloba/wiki/Setup-SMTP-on-your-Madloba-website) wiki page for more details).
     - update your Amazon S3 settings: indicate your access key, your secret key, the region you've chosen during Amazon S3 registration, and your S3 bucket name.
     - update the 'notification_sender' variable. The value must be the e-mail address used as when sending messages to users.
     - update the 'error_sender' and 'error_recipient' variables. Respectively, the values should be the e-mail addresses of the notifier and the recipient, should a technical problem occur on Madloba.
 
-12. After updating this script with SMTP information, run it:
+16. After updating this script with SMTP information, run it:
     ```
     sh ./set_environment_variables.sh
     ```
