@@ -178,8 +178,13 @@ cd onto the root of your deployed web app (into the current folder), and run the
     ```
     RAILS_ENV=production bundle exec rake db:setup
     ```
-    
-3. From your app root, restart your app:
+
+3. Generate the delayed_job binary, and start off delayed_job.
+    ```
+    RAILS_ENV=production bundle exec rails generate delayed_job
+    ```
+After doing this, you may need to redeploy from your local machine, just to restart delayed_job via Capistrano.
+4. From your app root, restart your app:
     ```
     touch ./tmp/restart.txt
     ```
