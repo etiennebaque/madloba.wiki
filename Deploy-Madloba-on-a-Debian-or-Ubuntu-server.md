@@ -162,7 +162,15 @@ Replace *server_ip*, *username* and *path_to_my_app* by the appropriate informat
 	bundle exec cap production deploy
 	```
 
-If everything goes well, your app will be deployed in your 'releases' folder on your server, and a 'current' soft link will be automatically created to it.
+WARNING: on your first deploy, you may encounter a problem as the deployment script is looking to restart delayed_job, which does not exist (yet) on your server. 
+
+That's ok, proceed to the 3 first steps (out of the 4) described in the next section ("Last steps"), then try to redeploy again. 
+After redeployment, restart your app.
+
+Sorry for this confusion, we'll work to fix this problem as soon as possible.
+(end of the warning :) )
+
+When everything goes well, your app will be deployed in your 'releases' folder on your server, and a 'current' soft link will be automatically created to it.
 
 ### Last steps
 
@@ -184,6 +192,7 @@ cd onto the root of your deployed web app (into the current folder), and run the
     RAILS_ENV=production bundle exec rails generate delayed_job
     ```
 After doing this, you may need to redeploy from your local machine, just to restart delayed_job via Capistrano.
+
 4. From your app root, restart your app:
     ```
     touch ./tmp/restart.txt
