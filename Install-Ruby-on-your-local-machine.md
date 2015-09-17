@@ -1,4 +1,4 @@
-Below are the instructions for installing Ruby 2.1.2 on the following systems:
+Below are the instructions for installing Ruby 2.2.2 on the following systems:
 * [Windows](#windows)
 * [Mac](#mac)
 * [Linux](#linux)
@@ -7,7 +7,7 @@ Below are the instructions for installing Ruby 2.1.2 on the following systems:
 
 1) Go to the Ruby Installer download page: http://rubyinstaller.org/downloads/
 
-2) Download the "Ruby 2.1.x" installer (32-bit or 64-bit version)
+2) Download the "Ruby 2.2.x" installer (32-bit or 64-bit version)
 
 3) Once you downloaded the file, open it to proceed to the installation.
 
@@ -32,13 +32,13 @@ Below are the instructions for installing Ruby 2.1.2 on the following systems:
 4) At this point we need to restart the Terminal: close the Terminal, then open it again.
 5) We now need to set up Ruby. In the Terminal, type the following:
 
-`rbenv install 2.1.2`
+`rbenv install 2.2.2`
 
 Ruby is being downloaded and installed on your Mac (it'll take a while)
 
 6) Once the installation is all done, type the following:
 
-`rbenv global 2.1.2`
+`rbenv global 2.2.2`
 
 7) ...and you're done! To check that Ruby has been installed on your Mac, you can type in the Terminal the following:
 
@@ -54,13 +54,13 @@ It'll show the Ruby version you just installed.
 
 3) Once you're done with the 5 steps described in 'Basic Github Checkout', type the following in the Terminal:
 
-`rbenv install 2.1.2`
+`rbenv install 2.2.2`
 
 Ruby is being downloaded and installed on your computer (it'll take a while)
 
 4) Once the installation is all done, type the following:
 
-`rbenv global 2.1.2`
+`rbenv global 2.2.2`
 
 5) ...and you're done! To check that Ruby has been installed on your Mac, you can type in the Terminal the following:
 
