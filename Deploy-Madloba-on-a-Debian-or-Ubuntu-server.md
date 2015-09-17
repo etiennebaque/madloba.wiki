@@ -1,7 +1,7 @@
 ### Prerequisites and get web app on your local machine
 
 1. In order to be able to deploy Madloba, make sure you got the following on your local computer:
-    - [Ruby 2.1.2](https://github.com/etiennebaque/madloba/wiki/Install-Ruby-on-your-local-machine)
+    - [Ruby 2.2.2](https://github.com/etiennebaque/madloba/wiki/Install-Ruby-on-your-local-machine)
     - [Git](https://github.com/etiennebaque/madloba/wiki/Install-Git-on-your-local-machine)
 
 2. If you don't have these gems yet, install Bundler and Rails on your local machine.
@@ -23,7 +23,7 @@
 
 This section goes over some scripts to execute on your server, to help you to get what's needed to run Madloba. This includes:
 - rbenv
-- Ruby 2.1.2
+- Ruby 2.2.2
 - Postgresql 9.3
 - Nginx
 
